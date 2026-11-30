@@ -1,3 +1,4 @@
+# Activity 1
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -48,3 +49,38 @@ plt.figure(figsize=(10,7))
 sns.heatmap(numeric_data.corr(), annot=True, cmap='coolwarm')
 plt.title('Correlation Heatmap')
 plt.show()
+
+# Activity 2
+df = pd.read_csv('Iris Dataset.csv')
+
+df.head(5)
+
+df.isnull().sum()
+
+df.describe()
+
+labels = ['Id', 'SepalLengthCm', 'SepalWidthCm', 'PetalLengthCm', 'PetalWidthCm']
+
+for label in labels:
+    print('Distribution of', label)
+
+    sns.boxplot(x=df[label])
+    plt.show()
+
+numeric_data2 = df.select_dtypes(include=['number'])
+plt.figure(figsize = (8,6))
+sns.heatmap(numeric_data2.corr(), annot=True, cmap='coolwarm')
+plt.title('Correlation Heatmap')
+plt.show()
+
+labels2 = ['Id', 'SepalLengthCm', 'SepalWidthCm', 'PetalLengthCm', 'PetalWidthCm']
+for label2 in labels2:
+    print('Distribution of', label2)
+    sns.histplot(data[label2], kde=True)
+    plt.show()
+
+labels3 = ['Id', 'SepalLengthCm', 'SepalWidthCm', 'PetalLengthCm', 'PetalWidthCm']
+for label3 in labels3:
+    print('Skewness of', label3)
+    print(data[label3].skew())
+    
